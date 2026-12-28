@@ -1,0 +1,103 @@
+MA SEMAINE - METTRE LA PAGE SUR INTERNET (iPhone + ordinateur)
+===============================================================
+
+Contenu du dossier
+  index.html              la page (tout est dedans : HTML, CSS, JavaScript)
+  icon.png                l'icône sur l'écran d'accueil de l'iPhone
+  functions/api/state.js  la mini-fonction qui garde tes données en ligne (option B seulement)
+
+Deux façons de faire. Choisis-en une.
+
+  A. GitHub Pages     simple, 5 minutes. Chaque appareil garde ses données ; pour passer de l'un
+                      à l'autre tu envoies un lien (un clic).
+  B. Cloudflare Pages la synchro est automatique entre iPhone et ordinateur. Un peu plus de
+                      réglages (15 minutes la première fois). Gratuit aussi.
+
+Dans les deux cas, ton adresse ne contient aucune donnée personnelle : tes chiffres restent dans
+ton navigateur (A) ou dans ton espace Cloudflare protégé par ton code (B).
+
+
+OPTION A - GitHub Pages
+-----------------------
+1. Crée un compte sur github.com (gratuit).
+2. Bouton "New repository" : nom "ma-semaine", coche "Public", puis "Create repository".
+3. Clique sur "uploading an existing file", glisse index.html et icon.png, puis "Commit changes".
+4. Onglet Settings > Pages > "Deploy from a branch" > branche "main", dossier "/ (root)" > Save.
+5. Après 1 à 2 minutes, l'adresse apparaît en haut de la page Pages :
+   https://TON-PSEUDO.github.io/ma-semaine/
+6. Ouvre-la sur ton iPhone et sur ton ordinateur.
+
+Passer d'un appareil à l'autre : tout en bas de la page, ouvre "Sauvegarde et synchronisation",
+touche "Envoyer à mon autre appareil", puis ouvre le lien reçu sur l'autre appareil et touche
+"Ajouter à cet appareil". Les deux appareils sont fusionnés (la saisie la plus récente gagne).
+
+
+OPTION B - Cloudflare Pages avec synchro automatique
+----------------------------------------------------
+1. Mets les fichiers dans un dépôt GitHub comme en A (étapes 1 à 3), mais glisse AUSSI le dossier
+   "functions" (index.html, icon.png et functions). Le dépôt peut rester privé.
+2. Crée un compte sur cloudflare.com (gratuit), puis :
+   Workers & Pages > Create application > Pages > Connect to Git (Importer un dépôt Git),
+   choisis "ma-semaine". Réglages : Framework preset "None", commande de build vide, dossier de
+   sortie vide (ou "/"). Puis "Save and Deploy".
+   (Le dépôt Git est nécessaire : Cloudflare ne prend pas le dossier "functions" quand on glisse
+   les fichiers directement dans son tableau de bord.)
+3. Crée la mémoire en ligne : menu Stockage et bases de données > Workers KV > "Create" (Créer
+   un espace de noms), nom "suivi".
+4. Relie-la au projet : Workers & Pages > ton projet > Settings > Bindings > Add > KV namespace.
+   "Variable name" : SUIVI (exactement, en majuscules). "KV namespace" : suivi. Save.
+   Puis onglet Deployments > les trois points du dernier déploiement > "Retry deployment"
+   (le lien ne prend effet qu'après un nouveau déploiement).
+5. Ouvre https://TON-PROJET.pages.dev . Dans la pastille en haut, touche "Régler", puis
+   "Générer un code", puis "Activer la synchro". Note ce code quelque part.
+6. Autre appareil : dans "Sauvegarde et synchronisation", touche "Envoyer à mon autre appareil",
+   ouvre le lien reçu sur l'iPhone, touche "Ajouter à cet appareil". (Ou ouvre simplement la page,
+   touche "Régler" et saisis le même code.)
+
+Ensuite tout se synchronise tout seul : la page relit le serveur toutes les 10 secondes quand elle
+est ouverte, et dès que tu reviens dessus.
+Si tu n'as pas de réseau, tu continues à saisir : ça part dès que la connexion revient.
+
+Limites gratuites de Cloudflare (largement suffisantes ici) : 1 000 écritures et 100 000 lectures
+par jour pour le KV, 100 000 appels par jour pour la fonction.
+
+
+SUR L'IPHONE
+------------
+- Safari > bouton Partager > "Sur l'écran d'accueil". Le nom proposé est "Ma semaine".
+- L'icône de l'écran d'accueil et Safari ont CHACUN leurs données. Avec la synchro (option B)
+  ça ne change rien. Sans synchro (option A), choisis l'un OU l'autre, ou utilise le lien de
+  transfert pour recopier les données.
+- Safari efface les données d'un site qu'on n'ouvre pas pendant 7 jours. Sur une semaine de suivi
+  quotidien ce n'est pas un problème, et une page ajoutée à l'écran d'accueil a son propre compteur de jours.
+
+
+SÉCURITÉ ET VIE PRIVÉE
+----------------------
+- Option B : sans le bon code, personne ne peut lire ni écrire tes données, même en connaissant
+  l'adresse. Le code n'est jamais enregistré en ligne : seule son empreinte sert de clé.
+  Prends le code généré par la page (12 caractères) plutôt qu'un mot facile à deviner.
+- Le lien "Envoyer à mon autre appareil" contient tes données ET ton code : ne le partage avec
+  personne.
+- Les données en ligne s'effacent seules 60 jours après la dernière modification. Pour tout
+  effacer tout de suite : Cloudflare > Workers KV > suivi > supprime l'entrée.
+- Désactiver la synchro sur un appareil (bouton "Désactiver sur cet appareil") garde ses données
+  sur l'appareil et n'efface pas la copie en ligne.
+
+
+RÉCUPÉRER CE QUE TU AS DÉJÀ SAISI DANS LA PAGE CLAUDE
+-----------------------------------------------------
+Sur la page ouverte dans Claude : "Sauvegarde et synchronisation" > "Télécharger la sauvegarde
+(CSV)". Sur ta nouvelle page : "Charger une sauvegarde" et choisis ce fichier. Les données sont
+fusionnées avec ce qui existe déjà.
+
+
+SI QUELQUE CHOSE NE MARCHE PAS
+------------------------------
+- La pastille dit "Synchro à finir de configurer (stockage KV)" : l'étape 4 n'est pas faite ou le
+  projet n'a pas été redéployé après.
+- La pastille dit "Hors ligne : synchro en attente" : pas de réseau, ou Cloudflare ne répond pas ;
+  tes saisies sont gardées sur l'appareil et partiront toutes seules.
+- Après le 3 janvier la page affiche "Semaine terminée" : elle est faite pour cette seule semaine
+  (les dates se changent dans CONFIG, en haut du script de index.html, et dans
+  functions/api/state.js).
